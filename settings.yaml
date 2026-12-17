@@ -1,0 +1,10 @@
+adb_mode: true
+delays:
+  noVpnCooldown: 90
+  vpnCooldown: 20
+proxies:
+  enabled: false
+  rotation: round_robin
+  test_on_start: false
+username: Dmax
+vpn_mode: false
