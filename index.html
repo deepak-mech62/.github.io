@@ -1259,6 +1259,18 @@
     }
 
     window.addEventListener("DOMContentLoaded", startIntroTimer);
+    <script>
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const intro = document.getElementById("intro-screen");
+      if (intro) {
+        intro.style.opacity = "0";
+        intro.style.visibility = "hidden";
+        intro.style.pointerEvents = "none";
+      }
+    }, 3000); // 3 सेकंड बाद गायब होगा
+  });
+</script>
   </script>
 </body>
 </html>
