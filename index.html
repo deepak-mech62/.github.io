@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Deepak Kumar, B.Tech Mechanical Engineering student specializing in CAD, fabrication, embedded IoT systems, and web development."
+  />
+  <title>Deepak Kumar | Mechanical Engineering &amp; IoT Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle ambient engineering grid & floating glow backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#top" class="brand-logo" aria-label="Deepak Kumar Home">
+        <img src="images/profile.jpg" alt="Deepak Kumar" class="brand-avatar" />
+        <span class="brand-text">Deepak Kumar</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero & About Me Section -->
+    <section class="hero section" id="about">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            B.Tech Mechanical Engineering Student
+          </div>
+
+          <h1 class="hero-title">
+            Welcome <span class="gradient-text">Deepak Portfolio</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I'm <strong>Deepak Kumar</strong> — bridging <strong>mechanical design</strong>,
+            <strong>precision fabrication</strong>, and <strong>embedded IoT systems</strong> to build
+            practical, real-world engineering solutions.
+          </p>
+
+          <p class="about-description">
+            I am an undergraduate B.Tech Mechanical Engineering student passionate about
+            turning ideas from 2D/3D CAD models into functional hardware prototypes and
+            clean software interfaces. Whether drafting assemblies in SolidWorks, wiring
+            Arduino automation circuits, or crafting responsive websites, I enjoy solving
+            problems with precision and curiosity.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <article class="floating-card profile-card float-slow" data-tilt>
+            <div class="card-header-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono-tag">engineer_profile.json</span>
+            </div>
+
+            <div class="profile-card-body">
+              <div class="hero-photo-frame">
+                <img
+                  src="images/profile.jpg"
+                  alt="Deepak Kumar portrait"
+                  class="hero-profile-photo"
+                />
+                <span class="photo-fallback-label" aria-hidden="true">DK</span>
+              </div>
+
+              <div class="profile-identity">
+                <div>
+                  <h2>Deepak Kumar</h2>
+                  <p>B.Tech Mechanical Engineering</p>
+                </div>
+              </div>
+
+              <div class="highlight-metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Core Focus</span>
+                  <span class="metric-value">CAD &amp; Embedded IoT</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Recognition</span>
+                  <span class="metric-value accent-gold">Hackathon Winner</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Projects Built</span>
+                  <span class="metric-value">Hardware, CAD &amp; Web</span>
+                </div>
+              </div>
+
+              <div class="discipline-tags">
+                <span>3D Modeling</span>
+                <span>Fabrication</span>
+                <span>Arduino Automation</span>
+                <span>C / Web Dev</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Technical Toolkit</span>
+          <h2>Skills &amp; Technologies</h2>
+          <p>
+            Tools and platforms I use across mechanical design, workshop engineering,
+            embedded electronics, and software development.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- AutoCAD -->
+          <article class="floating-card skill-card float-1 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20h18"></path>
+                <path d="M6 16V4l12 12H6z"></path>
+                <path d="M9 13h4"></path>
+              </svg>
+            </div>
+            <span class="skill-category">2D Drafting</span>
+            <h3>AutoCAD</h3>
+            <p>Orthographic projections, geometric dimensioning, tolerances, and clean engineering blueprints.</p>
+          </article>
+
+          <!-- SolidWorks -->
+          <article class="floating-card skill-card float-2 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2z"></path>
+                <path d="M12 22V11"></path>
+                <path d="M20 6.5 12 11 4 6.5"></path>
+              </svg>
+            </div>
+            <span class="skill-category">3D CAD Modeling</span>
+            <h3>SolidWorks</h3>
+            <p>Parametric 3D CAD modeling, multi-part assemblies, mates, and ergonomic product design.</p>
+          </article>
+
+          <!-- Fusion 360 -->
+          <article class="floating-card skill-card float-3 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1.02 1.42 1.11H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <span class="skill-category">CAD/CAM Design</span>
+            <h3>Fusion 360</h3>
+            <p>Integrated CAD/CAM workflows, parametric prototyping, and toolpath-ready mechanical design.</p>
+          </article>
+
+          <!-- Raspberry Pi -->
+          <article class="floating-card skill-card float-1 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                <path d="M8 9h4v4H8z"></path>
+                <path d="M15 9h2M15 13h2M8 16h8"></path>
+              </svg>
+            </div>
+            <span class="skill-category">Embedded Systems / IoT</span>
+            <h3>Raspberry Pi</h3>
+            <p>Single-board Linux computing, GPIO hardware control, and connected IoT automation systems.</p>
+          </article>
+
+          <!-- C Programming -->
+          <article class="floating-card skill-card float-3 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+              </svg>
+            </div>
+            <span class="skill-category">Programming</span>
+            <h3>C Programming</h3>
+            <p>Procedural problem solving, control structures, memory awareness, and microcontroller logic.</p>
+          </article>
+
+          <!-- Arduino / IoT -->
+          <article class="floating-card skill-card float-2 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"></path>
+              </svg>
+            </div>
+            <span class="skill-category">Embedded Systems</span>
+            <h3>Arduino / IoT</h3>
+            <p>Sensor interfacing, RFID &amp; gas detection modules, actuator control, and smart automation.</p>
+          </article>
+
+          <!-- Git & GitHub -->
+          <article class="floating-card skill-card float-3 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="9" r="3"></circle>
+                <path d="M6 9v6"></path>
+                <path d="M9 6h3a3 3 0 0 1 3 3"></path>
+              </svg>
+            </div>
+            <span class="skill-category">Version Control</span>
+            <h3>Git &amp; GitHub</h3>
+            <p>Repository management, branching workflows, commit history tracking, and code collaboration.</p>
+          </article>
+
+          <!-- VS Code -->
+          <article class="floating-card skill-card float-1 reveal" data-tilt>
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="m7 9 3 3-3 3"></path>
+                <path d="M12 15h5"></path>
+              </svg>
+            </div>
+            <span class="skill-category">Dev Environment</span>
+            <h3>VS Code</h3>
+            <p>Code editing, extension workflows, integrated terminal usage, and web/C debugging.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Featured Work</span>
+          <h2>Engineering &amp; Software Projects</h2>
+          <p>
+            A selection of hardware prototypes, CAD designs, workshop fabrication builds,
+            and web development projects.
+          </p>
+        </div>
+
+        <div class="project-filters reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="iot">IoT &amp; Embedded</button>
+          <button type="button" class="filter-btn" data-filter="cad">CAD &amp; Fabrication</button>
+          <button type="button" class="filter-btn" data-filter="web">Web Development</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Automated Gas Detection System -->
+          <article class="floating-card project-card project-featured float-1 reveal" data-category="iot" data-tilt>
+            <div class="project-media" data-fallback-label="Automated Gas Detection System">
+              <img
+                src="images/gas-sensor.jpg"
+                alt="Automated Gas Detection System prototype"
+                class="project-photo"
+              />
+            </div>
+
+            <div class="project-top">
+              <span class="project-badge badge-winner">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                Hackathon Winner
+              </span>
+              <span class="mono-tag">IoT Safety</span>
+            </div>
+
+            <h3>Automated Gas Detection System</h3>
+            <p>
+              Built a real-time hazardous gas monitoring and safety response prototype capable
+              of detecting gas leaks early, triggering immediate audio-visual alerts, and
+              automating preventive response mechanisms to reduce accident risks.
+            </p>
+
+            <ul class="tech-tags">
+              <li>Arduino / IoT</li>
+              <li>Gas Sensor</li>
+              <li>Embedded C</li>
+              <li>Safety Automation</li>
+            </ul>
+          </article>
+
+          <!-- Project 2: Automatic Path Detection Car -->
+          <article class="floating-card project-card float-2 reveal" data-category="iot" data-tilt>
+            <div class="project-media" data-fallback-label="Automatic Path Detection Car">
+              <img
+                src="images/auto-car.jpg"
+                alt="Automatic Path Detection Car autonomous prototype"
+                class="project-photo"
+              />
+            </div>
+
+            <div class="project-top">
+              <span class="project-badge">Autonomous Robotics</span>
+              <span class="mono-tag">Robotics / IoT</span>
+            </div>
+
+            <h3>Automatic Path Detection Car</h3>
+            <p>
+              Built an autonomous car prototype engineered to detect paths and obstacles
+              automatically, combining real-time sensor feedback with motor-driver control
+              for responsive navigation.
+            </p>
+
+            <ul class="tech-tags">
+              <li>Autonomous Navigation</li>
+              <li>Obstacle Sensors</li>
+              <li>Motor Control</li>
+              <li>Embedded C</li>
+            </ul>
+          </article>
+
+          <!-- Project 3: Gear Design & Modeling -->
+          <article class="floating-card project-card float-3 reveal" data-category="cad" data-tilt>
+            <div class="project-media" data-fallback-label="Gear Design &amp; Modeling">
+              <img
+                src="images/gear.jpg"
+                alt="Mechanical gear 3D CAD design and modeling"
+                class="project-photo"
+              />
+            </div>
+
+            <div class="project-top">
+              <span class="project-badge">Mechanical CAD</span>
+              <span class="mono-tag">3D Modeling</span>
+            </div>
+
+            <h3>Gear Design &amp; Modeling</h3>
+            <p>
+              Designed precision mechanical gears in 3D CAD with a strong focus on tooth
+              profile geometry, pitch alignment, meshing clearance, and assembly constraints
+              for reliable power transmission.
+            </p>
+
+            <ul class="tech-tags">
+              <li>SolidWorks / Fusion 360</li>
+              <li>Tooth Geometry</li>
+              <li>Shaft Alignment</li>
+              <li>Parametric CAD</li>
+            </ul>
+          </article>
+
+          <!-- Project 4: SolidWorks Mobile Stand -->
+          <article class="floating-card project-card float-1 reveal" data-category="cad" data-tilt>
+            <div class="project-media" data-fallback-label="SolidWorks Mobile Stand">
+              <img
+                src="images/mobile-stand.jpg"
+                alt="SolidWorks Mobile Stand 3D CAD model"
+                class="project-photo"
+              />
+            </div>
+
+            <div class="project-top">
+              <span class="project-badge">3D Product Design</span>
+              <span class="mono-tag">SolidWorks</span>
+            </div>
+
+            <h3>SolidWorks Mobile Stand</h3>
+            <p>
+              Engineered a 3D parametric mobile stand in SolidWorks focused on ergonomic
+              viewing angles, structural stability, cable-routing clearance, and clean
+              manufacturability across individual parts and assemblies.
+            </p>
+
+            <ul class="tech-tags">
+              <li>SolidWorks</li>
+              <li>3D Modeling</li>
+              <li>Parametric CAD</li>
+              <li>Assembly</li>
+            </ul>
+          </article>
+
+          <!-- Project 5: RFID Automatic Door Lock using Arduino -->
+          <article class="floating-card project-card float-2 reveal" data-category="iot" data-tilt>
+            <div class="project-top">
+              <span class="project-badge">Embedded Security</span>
+              <span class="mono-tag">Arduino</span>
+            </div>
+
+            <h3>RFID Automatic Door Lock using Arduino</h3>
+            <p>
+              Designed an automated access-control system using an Arduino microcontroller,
+              RFID reader module, and servo actuation. Verified authorized RFID tags in code
+              to unlock smoothly while rejecting unregistered credentials.
+            </p>
+
+            <ul class="tech-tags">
+              <li>Arduino</li>
+              <li>RFID Module</li>
+              <li>Servo Actuator</li>
+              <li>C Programming</li>
+            </ul>
+          </article>
+
+          <!-- Project 6: Manual Wrench Fabrication -->
+          <article class="floating-card project-card float-3 reveal" data-category="cad" data-tilt>
+            <div class="project-top">
+              <span class="project-badge">Workshop Fabrication</span>
+              <span class="mono-tag">Mechanical</span>
+            </div>
+
+            <h3>Manual Wrench Fabrication</h3>
+            <p>
+              Fabricated a functional manual wrench from raw metal stock using workshop
+              layout marking, hacksawing, precision filing, jaw sizing, and surface finishing
+              while maintaining dimensional accuracy against engineering drawings.
+            </p>
+
+            <ul class="tech-tags">
+              <li>Metal Fabrication</li>
+              <li>Precision Filing</li>
+              <li>Engineering Drawing</li>
+              <li>Quality Check</li>
+            </ul>
+          </article>
+
+          <!-- Project 7: Goodway Science Coaching Center Website -->
+          <article class="floating-card project-card float-1 reveal" data-category="web" data-tilt>
+            <div class="project-top">
+              <span class="project-badge">Web Development</span>
+              <span class="mono-tag">Frontend</span>
+            </div>
+
+            <h3>Goodway Science Coaching Center Website</h3>
+            <p>
+              Created a clean, responsive informational website for Goodway Science Coaching
+              Center to showcase courses, faculty details, batch schedules, and student
+              contact channels with straightforward navigation across mobile and desktop.
+            </p>
+
+            <ul class="tech-tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Responsive UI</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Milestones</span>
+          <h2>Achievements &amp; Awards</h2>
+          <p>
+            Recognitions earned through national and campus-level innovation competitions.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="floating-card achievement-card float-1 reveal" data-tilt>
+            <div class="achievement-header">
+              <div class="achievement-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </div>
+              <span class="project-badge badge-winner">National Level</span>
+            </div>
+            <h3>1st Place — Smart India Hackathon (SIH)</h3>
+            <p>
+              Secured 1st Place in the Smart India Hackathon (SIH) by engineering a practical,
+              impact-driven hardware and software solution under competitive evaluation.
+            </p>
+          </article>
+
+          <article class="floating-card achievement-card float-2 reveal" data-tilt>
+            <div class="achievement-header">
+              <div class="achievement-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="project-badge badge-winner">Campus Winner</span>
+            </div>
+            <h3>Winner — Internal Hackathon</h3>
+            <p>
+              Won first place at the Internal Hackathon hosted at Gulzar Group of Institution,
+              qualifying through rapid prototyping, teamwork, and technical presentation.
+            </p>
+          </article>
+
+          <article class="floating-card achievement-card achievement-builds-card float-slow reveal" data-tilt>
+            <div class="achievement-header">
+              <div class="achievement-icon achievement-icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <span class="mono-tag">Key Engineering Builds</span>
+            </div>
+            <h3>Applied Prototyping &amp; Technical Milestones</h3>
+            <ul class="builds-list">
+              <li><strong>Safety &amp; IoT Systems:</strong> Automated Gas Detection System &amp; RFID Automatic Door Lock built with Arduino and embedded C.</li>
+              <li><strong>Autonomous Robotics:</strong> Automatic Path Detection Car combining real-time obstacle sensing and drive actuation.</li>
+              <li><strong>CAD &amp; Fabrication:</strong> Precision Gear Design &amp; Modeling, SolidWorks Mobile Stand, and workshop Manual Wrench Fabrication.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="floating-card contact-wrapper float-slow reveal">
+          <div class="contact-intro">
+            <span class="section-kicker">Let's Connect</span>
+            <h2>Get in Touch</h2>
+            <p>
+              Open to mechanical engineering internships, IoT prototyping collaborations,
+              CAD design projects, and software opportunities.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <div class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">Email</span>
+                <a href="mailto:deepakkumarssm1222@gmail.com" id="email-link">deepakkumarssm1222@gmail.com</a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                id="copy-email-btn"
+                data-email="deepakkumarssm1222@gmail.com"
+                aria-label="Copy email address"
+              >
+                Copy
+              </button>
+            </div>
+
+            <a
+              href="https://www.linkedin.com/in/deepak-kumar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card contact-link-card"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">LinkedIn</span>
+                <span>linkedin.com/in/deepak-kumar</span>
+              </div>
+              <span class="external-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a
+              href="https://github.com/deepak-mech62"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card contact-link-card"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">GitHub</span>
+                <span>github.com/deepak-mech62</span>
+              </div>
+              <span class="external-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> Deepak Kumar. Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Floating Roaming Buttons -->
+  <button
+    type="button"
+    id="roamingSkillBtn"
+    class="roaming-skill-btn roaming-btn--skills"
+    data-modal-target="skillsModal"
+    aria-haspopup="dialog"
+    aria-controls="skillsModal"
+    aria-label="Open interactive skills overview"
+  >
+    ⚙️ Skills
+  </button>
+
+  <button
+    type="button"
+    id="roamingAchievementsBtn"
+    class="roaming-skill-btn roaming-btn--achievements"
+    data-modal-target="achievementsModal"
+    aria-haspopup="dialog"
+    aria-controls="achievementsModal"
+    aria-label="Open achievements overview"
+  >
+    🏆 Achievements
+  </button>
+
+  <button
+    type="button"
+    id="roamingProjectsBtn"
+    class="roaming-skill-btn roaming-btn--projects"
+    data-modal-target="projectsModal"
+    aria-haspopup="dialog"
+    aria-controls="projectsModal"
+    aria-label="Open projects overview"
+  >
+    🛠 Projects
+  </button>
+
+  <button
+    type="button"
+    id="roamingContactBtn"
+    class="roaming-skill-btn roaming-btn--contact"
+    data-modal-target="contactModal"
+    aria-haspopup="dialog"
+    aria-controls="contactModal"
+    aria-label="Open contact details"
+  >
+    📩 Contact
+  </button>
+
+  <!-- Skills Modal -->
+  <div
+    id="skillsModal"
+    class="skills-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="skillsModalTitle"
+    hidden
+  >
+    <div class="skills-modal-backdrop" data-close-modal="true"></div>
+    <div class="skills-modal-dialog floating-card">
+      <div class="skills-modal-header">
+        <div>
+          <span class="section-kicker">Interactive Toolkit</span>
+          <h2 id="skillsModalTitle">Skills &amp; Capabilities</h2>
+        </div>
+        <button
+          type="button"
+          id="closeSkillsModal"
+          class="skills-modal-close"
+          data-close-modal="true"
+          aria-label="Close skills modal"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="skillsModalList" class="skills-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div
+    id="achievementsModal"
+    class="skills-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="achievementsModalTitle"
+    hidden
+  >
+    <div class="skills-modal-backdrop" data-close-modal="true"></div>
+    <div class="skills-modal-dialog floating-card">
+      <div class="skills-modal-header">
+        <div>
+          <span class="section-kicker">Milestones</span>
+          <h2 id="achievementsModalTitle">Achievements &amp; Highlights</h2>
+        </div>
+        <button
+          type="button"
+          id="closeAchievementsModal"
+          class="skills-modal-close"
+          data-close-modal="true"
+          aria-label="Close achievements modal"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="skills-modal-grid">
+        <article class="skills-modal-item modal-item-gold">
+          <span class="skills-modal-item-category">National Level</span>
+          <h3>1st Place — Smart India Hackathon (SIH)</h3>
+          <p>Secured 1st Place in the Smart India Hackathon (SIH) with a real-world hardware and software engineering solution.</p>
+        </article>
+        <article class="skills-modal-item modal-item-gold">
+          <span class="skills-modal-item-category">Campus Winner</span>
+          <h3>Winner — Internal Hackathon</h3>
+          <p>Won first place at the Internal Hackathon (Gulzar Group of Institution) through rapid prototyping and technical execution.</p>
+        </article>
+        <article class="skills-modal-item">
+          <span class="skills-modal-item-category">Hackathon Winner Build</span>
+          <h3>Automated Gas Detection System</h3>
+          <p>Real-time hazardous gas leak monitoring prototype with automated alerts and preventive safety control.</p>
+        </article>
+        <article class="skills-modal-item">
+          <span class="skills-modal-item-category">Workshop Engineering</span>
+          <h3>Manual Wrench Fabrication</h3>
+          <p>Precision metal fabrication from raw stock using layout marking, filing, jaw sizing, and tolerance checks.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects Modal -->
+  <div
+    id="projectsModal"
+    class="skills-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="projectsModalTitle"
+    hidden
+  >
+    <div class="skills-modal-backdrop" data-close-modal="true"></div>
+    <div class="skills-modal-dialog skills-modal-dialog-wide floating-card">
+      <div class="skills-modal-header">
+        <div>
+          <span class="section-kicker">Featured Work</span>
+          <h2 id="projectsModalTitle">Engineering &amp; Software Projects</h2>
+        </div>
+        <button
+          type="button"
+          id="closeProjectsModal"
+          class="skills-modal-close"
+          data-close-modal="true"
+          aria-label="Close projects modal"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="projectsModalList" class="skills-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div
+    id="contactModal"
+    class="skills-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contactModalTitle"
+    hidden
+  >
+    <div class="skills-modal-backdrop" data-close-modal="true"></div>
+    <div class="skills-modal-dialog floating-card">
+      <div class="skills-modal-header">
+        <div>
+          <span class="section-kicker">Let's Connect</span>
+          <h2 id="contactModalTitle">Get in Touch</h2>
+        </div>
+        <button
+          type="button"
+          id="closeContactModal"
+          class="skills-modal-close"
+          data-close-modal="true"
+          aria-label="Close contact modal"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="contact-links">
+        <div class="contact-card">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </div>
+          <div class="contact-meta">
+            <span class="contact-label">Email</span>
+            <a href="mailto:deepakkumarssm1222@gmail.com">deepakkumarssm1222@gmail.com</a>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-email="deepakkumarssm1222@gmail.com"
+            aria-label="Copy email address"
+          >
+            Copy
+          </button>
+        </div>
+
+        <a
+          href="https://www.linkedin.com/in/deepak-kumar"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-card contact-link-card"
+        >
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </div>
+          <div class="contact-meta">
+            <span class="contact-label">LinkedIn</span>
+            <span>linkedin.com/in/deepak-kumar</span>
+          </div>
+          <span class="external-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+
+        <a
+          href="https://github.com/deepak-mech62"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-card contact-link-card"
+        >
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+          </div>
+          <div class="contact-meta">
+            <span class="contact-label">GitHub</span>
+            <span>github.com/deepak-mech62</span>
+          </div>
+          <span class="external-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
