@@ -909,3 +909,177 @@
   <script src="script.js"></script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Intro Splash Overlay */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #090d16, #1e293b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Step 1: Photo Animation */
+    .intro-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+      opacity: 0;
+      transform: scale(0.5);
+      animation: photoPopIn 0.9s ease forwards;
+    }
+
+    /* Step 2: Welcome Text Animation */
+    .intro-text {
+      margin-top: 22px;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-align: center;
+      color: #f8fafc;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: textSlideUp 0.9s ease 0.75s forwards;
+    }
+
+    .intro-text span {
+      color: #38bdf8;
+    }
+
+    @keyframes photoPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes textSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Main Portfolio / Website Section */
+    .main-content {
+      min-height: 100vh;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .profile-identity {
+      margin-top: 20px;
+    }
+
+    .profile-identity h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-identity p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .replay-btn {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Splash Intro Screen -->
+  <div id="intro-screen">
+    <!-- यहाँ अपनी फ़ोटो की सही फ़ाइल का नाम या लिंक-->
+    <img src="your-photo.jpg" alt="Profile Photo" class="intro-photo" />
+    <div class="intro-text">Welcome to <span>Profile</span></div>
+  </div>
+
+  <!-- 2. Main Website Content -->
+  <main class="main-content">
+    <div class="profile-identity">
+      <h1>Welcome to Deepak Portfolio Profile</h1>
+      <p>यहाँ आपका बाकी पोर्टफोलियो कंटेंट (About, Projects, Skills, Contact) रहेगा।</p>
+      <button class="replay-btn" onclick="replayIntro()">Intro फिर से देखें</button>
+    </div>
+  </main>
+
+  <script>
+    function startIntroTimer() {
+      const intro = document.getElementById("intro-screen");
+      intro.classList.remove("hide");
+
+      setTimeout(() => {
+        intro.classList.add("hide");
+      }, 2800);
+    }
+
+    function replayIntro() {
+      const intro = document.getElementById("intro-screen");
+      const photo = intro.querySelector(".intro-photo");
+      const text = intro.querySelector(".intro-text");
+
+      photo.style.animation = "none";
+      text.style.animation = "none";
+      void photo.offsetWidth;
+      void text.offsetWidth;
+
+      photo.style.animation = "photoPopIn 0.9s ease forwards";
+      text.style.animation = "textSlideUp 0.9s ease 0.75s forwards";
+
+      startIntroTimer();
+    }
+
+    window.addEventListener("DOMContentLoaded", startIntroTimer);
+  </script>
+</body>
+</html>
