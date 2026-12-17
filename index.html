@@ -1083,3 +1083,182 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Intro Overlay: No white background; website inside shows directly */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 9999;
+      pointer-events: none;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Step 1: Big Photo Animation */
+    .intro-photo {
+      width: 240px;
+      height: 240px;
+      max-width: 72vw;
+      max-height: 72vw;
+      object-fit: contain;
+      object-position: center bottom;
+      background: transparent;
+      border: none;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+      opacity: 0;
+      transform: scale(0.55);
+      animation: photoPopIn 0.95s ease forwards;
+    }
+
+    /* Step 2: Big Welcome Text Animation */
+    .intro-text {
+      margin-top: 20px;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-align: center;
+      color: #f8fafc;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      transform: translateY(28px);
+      animation: textSlideUp 0.95s ease 0.8s forwards;
+    }
+
+    .intro-text span {
+      color: #38bdf8;
+    }
+
+    @keyframes photoPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.55);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes textSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Main Portfolio / Website Section */
+    .main-content {
+      min-height: 100vh;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .profile-identity {
+      margin-top: 20px;
+    }
+
+    .profile-identity h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-identity p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .replay-btn {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Transparent Intro Overlay -->
+  <div id="intro-screen">
+    <!--WhatsApp Image 2026-12-17 at 7.11.16 PM.jpeg -->
+    <img src="WhatsApp Image 2026-12-17 at 7.11.16 PM.jpeg" alt="Profile Photo" class="intro-photo" />
+    <div class="intro-text"><span>Welcome</span> to Profile</div>
+  </div>
+
+  <!-- 2. Main Website Content -->
+  <main class="main-content">
+    <div class="profile-identity">
+      <h1>Welcome to Deepak Portfolio Profile</h1>
+      <p>यहाँ आपका बाकी पोर्टफोलियो कंटेंट (About, Projects, Skills, Contact) रहेगा।</p>
+      <button class="replay-btn" onclick="replayIntro()">Intro फिर से देखें</button>
+    </div>
+  </main>
+
+  <script>
+    function startIntroTimer() {
+      const intro = document.getElementById("intro-screen");
+      intro.classList.remove("hide");
+
+      setTimeout(() => {
+        intro.classList.add("hide");
+      }, 3200);
+    }
+
+    function replayIntro() {
+      const intro = document.getElementById("intro-screen");
+      const photo = intro.querySelector(".intro-photo");
+      const text = intro.querySelector(".intro-text");
+
+      photo.style.animation = "none";
+      text.style.animation = "none";
+      void photo.offsetWidth;
+      void text.offsetWidth;
+
+      photo.style.animation = "photoPopIn 0.95s ease forwards";
+      text.style.animation = "textSlideUp 0.95s ease 0.8s forwards";
+
+      startIntroTimer();
+    }
+
+    window.addEventListener("DOMContentLoaded", startIntroTimer);
+  </script>
+</body>
+</html>
